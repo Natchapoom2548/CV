@@ -12,11 +12,14 @@ const currentProjects = [
   },
   {
     number: "02",
-    title: "KruLens AI",
-    eyebrow: "Education technology concept",
+    title: "Automated School Smoke Detector",
+    eyebrow: "Award-winning embedded system",
     description:
-      "แนวคิดผู้ช่วยครูที่ช่วยมองเห็นความต้องการของผู้เรียนจากข้อมูลในชั้นเรียน และลดเวลาที่ใช้เตรียมเนื้อหาหรือวิเคราะห์ผลการเรียน",
-    tags: ["AI-assisted", "Research", "UX workflow"],
+      "ระบบต้นแบบตรวจจับควันและก๊าซในอาคารเรียนด้วย NodeMCU พร้อมส่งการแจ้งเตือนผ่าน LINE เพื่อช่วยให้ครูและบุคลากรรับรู้เหตุได้รวดเร็วขึ้น",
+    tags: ["NodeMCU V3", "Smoke sensor", "LINE Notify", "Embedded system"],
+    image: "/assets/smoke-team.webp",
+    href: "#smoke-research",
+    linkLabel: "View case study",
   },
   {
     number: "03",
@@ -79,6 +82,7 @@ export default function Home() {
         </a>
         <nav aria-label="เมนูหลัก">
           <a href="#work">Work</a>
+          <a href="#smoke-research">Research</a>
           <a href="#story">Story</a>
           <a href="#awards">Awards</a>
           <a href="#contact">Contact</a>
@@ -119,17 +123,28 @@ export default function Home() {
                 <span>{project.number}</span>
                 <span>{project.eyebrow}</span>
               </div>
-              <div className={`project-visual visual-${project.number}`} aria-hidden="true">
-                <span className="visual-label">{project.title}</span>
-                <span className="visual-mark">{project.number}</span>
-              </div>
+              {project.image ? (
+                <div className="project-visual project-photo">
+                  <img src={project.image} alt="ทีมพัฒนาโครงงานระบบตรวจจับควันในอาคารเรียน" />
+                </div>
+              ) : (
+                <div className={`project-visual visual-${project.number}`} aria-hidden="true">
+                  <span className="visual-label">{project.title}</span>
+                  <span className="visual-mark">{project.number}</span>
+                </div>
+              )}
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <ul className="tag-list" aria-label="เทคโนโลยีที่ใช้">
                 {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
               {project.href ? (
-                <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
+                <a
+                  className="text-link"
+                  href={project.href}
+                  target={project.href.startsWith("#") ? undefined : "_blank"}
+                  rel={project.href.startsWith("#") ? undefined : "noreferrer"}
+                >
                   {project.linkLabel} <ArrowIcon />
                 </a>
               ) : (
@@ -137,6 +152,59 @@ export default function Home() {
               )}
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="research-section" id="smoke-research">
+        <div className="research-hero">
+          <div>
+            <p className="overline">Innovation & research · 2023</p>
+            <h2>Smoke detector in an automated school building</h2>
+          </div>
+          <p>
+            โครงงานนี้เริ่มจากปัญหาว่าเมื่อเกิดควันหรือเหตุเพลิงไหม้ในอาคารเรียน
+            บุคลากรที่อยู่นอกพื้นที่อาจได้รับข้อมูลล่าช้า ทีมจึงพัฒนาต้นแบบที่ตรวจจับควันและก๊าซ
+            แล้วส่งสัญญาณเตือนทั้งภายในอาคารและไปยังโทรศัพท์ของผู้รับผิดชอบ
+          </p>
+        </div>
+
+        <div className="research-image-wide">
+          <img src="/assets/smoke-team.webp" alt="สมาชิกทีมโครงงาน Smoke detector in an automated school building" />
+        </div>
+
+        <div className="research-facts">
+          <article>
+            <span>01 / Problem</span>
+            <h3>ลดเวลารับรู้เหตุผิดปกติ</h3>
+            <p>ออกแบบให้การตรวจพบควันไม่จบเพียงเสียงเตือนในอาคาร แต่ส่งข้อมูลถึงครูและบุคลากรที่อยู่นอกพื้นที่ด้วย</p>
+          </article>
+          <article>
+            <span>02 / System</span>
+            <h3>Sensor → NodeMCU → LINE</h3>
+            <p>ใช้เซนเซอร์ควันและก๊าซส่งค่าเข้าสู่ NodeMCU V3 ประมวลผล เปิดไฟแจ้งเตือน และส่งข้อความผ่าน LINE</p>
+          </article>
+          <article>
+            <span>03 / Result</span>
+            <h3>ต้นแบบตอบสนองได้จริง</h3>
+            <p>การทดลองของทีมพบว่าระบบสามารถตรวจจับควันและส่งข้อความแจ้งเตือนได้ โดยใช้เวลาส่งข้อมูลประมาณ 2–5 วินาทีในการทดสอบส่วนใหญ่</p>
+          </article>
+        </div>
+
+        <div className="research-process">
+          <figure>
+            <img src="/assets/smoke-prototype.webp" alt="ต้นแบบระบบตรวจจับควันที่ใช้แผงโซลาร์เซลล์และวงจรควบคุม" />
+            <figcaption>Prototype — อุปกรณ์ตรวจจับและชุดจ่ายพลังงาน</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/smoke-build.webp" alt="สมาชิกทีมระหว่างประกอบและทดสอบต้นแบบ" />
+            <figcaption>Process — การประกอบวงจรและทดสอบร่วมกัน</figcaption>
+          </figure>
+        </div>
+
+        <div className="research-recognition">
+          <span>Recognition</span>
+          <strong>Silver Medal · World Youth Invention and Innovation Award 2023</strong>
+          <p>ผลงานนี้แสดงให้เห็นประสบการณ์ด้านการระบุปัญหา การสร้างต้นแบบ embedded system การทดสอบ และการนำเสนอผลงานในระดับนานาชาติ</p>
         </div>
       </section>
 
@@ -172,6 +240,24 @@ export default function Home() {
               <strong>{project.result}</strong>
             </article>
           ))}
+        </div>
+        <div className="certificate-gallery" aria-label="หลักฐานรางวัลและเกียรติบัตร">
+          <figure>
+            <img src="/assets/certificate-silver-medal.webp" alt="เกียรติบัตร Silver Medal จาก World Youth Invention and Innovation Award 2023" />
+            <figcaption>Official certificate · Silver Medal, WYIIA 2023</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/award-smoke-silver.webp" alt="ประกาศรางวัลเหรียญเงินของโครงงานระบบตรวจจับควันในอาคารเรียน" />
+            <figcaption>Automated School Smoke Detector · Silver Medal</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/award-skin-silver.webp" alt="ประกาศรางวัลเหรียญเงินของโครงงานเจลว่านหางจระเข้ ใบพลู และกานพลู" />
+            <figcaption>Skin-care Research · Silver Medal</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/award-toilet-bronze.webp" alt="ประกาศรางวัลเหรียญทองแดงของโครงงาน Automatic Toilet Smoke Detector" />
+            <figcaption>Automatic Toilet Smoke Detector · Bronze Medal</figcaption>
+          </figure>
         </div>
       </section>
 

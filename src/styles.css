@@ -61,7 +61,7 @@ nav a:hover::after, .text-link:hover::after, .footer-link:hover::after { transfo
 .visual-01 { color: white; background: #172c4a; }
 .visual-01::before { content: ""; position: absolute; width: 220px; height: 220px; border: 30px solid #60a5d9; border-radius: 50%; right: -35px; bottom: -45px; }
 .visual-02 { background: var(--acid); }
-.visual-02::before { content: "AI"; position: absolute; right: -20px; bottom: -55px; font-size: 210px; line-height: 1; font-weight: 800; color: rgba(23,25,21,.12); }
+.visual-02::before { content: "IoT"; position: absolute; right: -20px; bottom: -55px; font-size: 180px; line-height: 1; font-weight: 800; color: rgba(23,25,21,.12); }
 .visual-03 { color: white; background: #b44c3c; }
 .visual-03::before { content: ""; position: absolute; inset: 56px 42px; border-radius: 35% 58% 42% 55%; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.45); transform: rotate(-9deg); }
 .visual-label, .visual-mark { position: relative; z-index: 1; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
@@ -72,6 +72,28 @@ nav a:hover::after, .text-link:hover::after, .footer-link:hover::after { transfo
 .tag-list li { border: 1px solid var(--line); border-radius: 50px; padding: 6px 10px; color: var(--muted); font-size: 10px; }
 .text-link, .project-state { width: fit-content; margin-top: auto; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
 .project-state { color: var(--muted); }
+.project-photo { padding: 0; background: #d7def1; }
+.project-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.research-section { padding: 120px 4vw; background: #dce4f5; border-top: 1px solid var(--line); }
+.research-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8vw; align-items: end; }
+.research-hero h2 { max-width: 920px; margin: 22px 0 0; font-size: clamp(43px, 6vw, 91px); line-height: .96; letter-spacing: -.055em; font-weight: 550; }
+.research-hero > p { margin: 0; color: #454b58; font-size: 17px; line-height: 1.75; }
+.research-image-wide { height: min(63vw, 760px); margin-top: 70px; overflow: hidden; background: #bfc9e0; }
+.research-image-wide img { width: 100%; height: 100%; object-fit: cover; }
+.research-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 72px; }
+.research-facts article { padding-top: 16px; border-top: 1px solid var(--ink); }
+.research-facts span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+.research-facts h3 { margin: 28px 0 14px; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.research-facts p { margin: 0; color: #555c68; font-size: 14px; line-height: 1.7; }
+.research-process { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; margin-top: 80px; }
+.research-process figure, .certificate-gallery figure { margin: 0; }
+.research-process img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: white; }
+.research-process figcaption, .certificate-gallery figcaption { padding-top: 12px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.research-recognition { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 40px; margin-top: 90px; padding: 36px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); align-items: start; }
+.research-recognition span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+.research-recognition strong { font-family: Georgia, serif; font-size: 24px; line-height: 1.35; font-weight: 400; font-style: italic; }
+.research-recognition p { margin: 0; color: #555c68; font-size: 14px; line-height: 1.7; }
 
 .story-section { min-height: 720px; padding: 110px 4vw; color: white; background: var(--blue); display: grid; grid-template-columns: 1fr 2fr; gap: 5vw; }
 .story-number { align-self: end; color: rgba(255,255,255,.14); font-size: clamp(170px, 27vw, 420px); line-height: .7; font-weight: 700; letter-spacing: -.1em; }
@@ -88,6 +110,8 @@ blockquote { margin: 52px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(255
 .award-row h3 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
 .award-row p { max-width: 650px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .award-row strong { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
+.certificate-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 24px; margin-top: 80px; }
+.certificate-gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #edf0f3; border: 1px solid var(--line); }
 
 .skills-section { padding: 120px 4vw; display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; background: var(--ink); color: white; }
 .skills-section .overline { color: #a2a49b; margin-bottom: 25px; }
@@ -113,12 +137,15 @@ footer h2 { max-width: 980px; margin: 25px 0 60px; font-size: clamp(48px, 7.5vw,
   .award-row { grid-template-columns: 65px 1fr; }
   .award-row strong { grid-column: 2; }
   .skills-section { grid-template-columns: 1fr; }
+  .research-hero, .research-process { grid-template-columns: 1fr; }
+  .research-facts { grid-template-columns: 1fr; gap: 48px; }
+  .research-recognition { grid-template-columns: 1fr; gap: 18px; }
 }
 
 @media (max-width: 560px) {
   .nav-shell { padding: 20px; }
   nav a:nth-child(2), nav a:nth-child(3) { display: none; }
-  .hero, .section, .story-section, .skills-section, footer { padding-left: 20px; padding-right: 20px; }
+  .hero, .section, .story-section, .research-section, .skills-section, footer { padding-left: 20px; padding-right: 20px; }
   .hero { padding-top: 70px; }
   .hero h1 { margin-bottom: 50px; }
   .hero-bottom p { font-size: 15px; }
@@ -130,6 +157,9 @@ footer h2 { max-width: 980px; margin: 25px 0 60px; font-size: clamp(48px, 7.5vw,
   blockquote { font-size: 17px; }
   .award-row { grid-template-columns: 1fr; gap: 10px; }
   .award-row strong { grid-column: 1; }
+  .research-section { padding-top: 80px; padding-bottom: 80px; }
+  .research-image-wide { margin-top: 45px; height: 58vw; min-height: 250px; }
+  .certificate-gallery { grid-template-columns: 1fr; }
   .skills-section { padding-top: 80px; padding-bottom: 80px; }
   footer { padding-top: 80px; }
   .footer-bottom { margin-top: 90px; grid-template-columns: 1fr; }
